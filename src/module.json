@@ -2,7 +2,7 @@
   "id": "fivefold",
   "name": "5Fold",
   "abbrev": "FOLD",
-  "version": "0.2.0",
+  "version": "0.2.0.1",
   "author": "legsmechanical",
   "license": "MIT",
   "description": "West coast wavefolder: a circuit model of the classic five-cell parallel timbre folder, light on CPU, input drive, symmetry, a dry low band and the circuit's own tone filter.",
