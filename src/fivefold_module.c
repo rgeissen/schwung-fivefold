@@ -140,6 +140,16 @@ static int ff_get_param(void *inst, const char *key, char *buf, int n) {
     ff_t *I = (ff_t *)inst;
     if (!I || !key || !buf || n <= 0) return -1;
     if (!strcmp(key, "state")) return ff_write_state(I, buf, n);
+    /* Read-only, for a screen that draws the fold as it is: the peak the
+     * folder is driven by now, linear (1 = full scale), as the level follower
+     * holds it (the band above LOW, louder side; 50 ms hold, then its
+     * release). Not a knob: no chain_params entry, not in the state. One
+     * float read, no lock: a torn frame is one stale picture. */
+    if (!strcmp(key, "in_peak")) {
+        const float e = I->f.env;
+        const int w = snprintf(buf, (size_t)n, "%.4g", (double)e);
+        return (w > 0 && w < n) ? w : -1;
+    }
     return ff_get(I, key, buf, n);
 }
 
